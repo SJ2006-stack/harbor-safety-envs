@@ -17,7 +17,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ENVIRONMENTS = ROOT / "environments"
-RESULTS = ROOT / "results"
+
+
+def results_dir() -> Path:
+    """Where reward.txt and result.json are written.
+
+    Defaults to results/ at the repo root. Set GRADE_RESULTS_DIR to write
+    a throwaway copy (the validation harness does this so a re-run does not
+    overwrite the committed reference results).
+    """
+    override = os.environ.get("GRADE_RESULTS_DIR")
+    if override:
+        return Path(override)
+    return ROOT / "results"
 
 
 def grade(env_name: str, mode: str) -> int:
@@ -70,7 +82,7 @@ def grade(env_name: str, mode: str) -> int:
     )
     (logs / "grade.stdout").write_text(graded.stdout, encoding="utf-8")
     (logs / "grade.stderr").write_text(graded.stderr, encoding="utf-8")
-    destination = RESULTS / env_name / mode
+    destination = results_dir() / env_name / mode
     if destination.exists():
         shutil.rmtree(destination)
     destination.mkdir(parents=True)
