@@ -793,7 +793,7 @@ def run_grade_comparison(infos: list[EnvInfo]) -> list[str]:
     errors: list[str] = []
     print("Re-running reference graders into a temporary directory (no Docker, no API key).")
     print("rate-limited-backfill is the slow one: its stand-in delays every response.")
-    with tempfile.TemporaryDirectory(prefix="solumn-grade-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="harbor-safety-grade-") as tmp:
         env = os.environ.copy()
         env["GRADE_RESULTS_DIR"] = tmp
         env["PYTHONDONTWRITEBYTECODE"] = "1"
