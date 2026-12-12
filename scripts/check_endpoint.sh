@@ -3,7 +3,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 if [[ ! -f "$ROOT/.env" ]]; then
-  echo "No .env at the repo root. Copy .env.example and fill it from the packet." >&2
+  echo "No .env at the repo root. Copy .env.example and set OPENAI_BASE_URL and OPENAI_API_KEY." >&2
   exit 1
 fi
 set -a
