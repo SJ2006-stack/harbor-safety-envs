@@ -1,10 +1,29 @@
+# Secrets. Copy .env.example to .env locally. Never commit .env.
 .env
+
+# Python
 .venv/
 __pycache__/
 *.pyc
 *.pyo
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Local build output and Harbor job scratch
 dist/
 out/
-*.log
 jobs/
+
+# Editor and OS clutter
+.DS_Store
+.idea/
+*.swp
+*~
+
+# Local logs. Recorded Harbor trial logs under results/ stay in the tree.
+*.log
+!results/**/*.log
